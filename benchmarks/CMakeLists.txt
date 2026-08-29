@@ -1,0 +1,12 @@
+function(marathon_add_benchmark name)
+  add_executable(${name} ${name}.cpp)
+  target_include_directories(${name} PRIVATE ${CMAKE_SOURCE_DIR})
+  target_link_libraries(${name} PRIVATE benchmark::benchmark_main)
+  target_compile_options(${name} PRIVATE -Wall)
+endfunction()
+
+marathon_add_benchmark(reset_array_benchmark)
+marathon_add_benchmark(hashmap_benchmark)
+marathon_add_benchmark(dial_queue_benchmark)
+marathon_add_benchmark(weight_queue_benchmark)
+marathon_add_benchmark(grid_benchmark)

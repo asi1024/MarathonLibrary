@@ -1,0 +1,11 @@
+exclude: '^ac-library/'
+
+repos:
+  - repo: local
+    hooks:
+      - id: compile
+        name: compile main.cpp
+        entry: scripts/compile-check.sh
+        language: system
+        files: '\.(cpp|cc|h|hpp)$'
+        pass_filenames: false
